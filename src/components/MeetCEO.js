@@ -26,21 +26,21 @@ const MeetCEO = () => {
         backgroundSize: "cover",
         backgroundPosition: "center",
         backgroundAttachment: "fixed",
-        minHeight: "100vh",
         width: "100%",
         display: "flex",
         flexDirection: "column",
         justifyContent: "center",
         padding: "0 20px",
-        paddingBottom: "50px", // ✅ Extra bottom space before footer
       }}
     >
       {/* Slider Container */}
       <div
         style={{
           width: "100%",
-          height: "100vh",
-          margin: "0 auto",
+          height: "70vh", // ✅ Reduced for better fit
+          maxHeight: "600px",
+          minHeight: "350px", // ✅ Avoid extra gaps on mobile
+          margin: "20px auto",
           borderRadius: "20px",
           overflow: "hidden",
           boxShadow: "0 0 40px rgba(255, 255, 255, 0.7)",
@@ -104,11 +104,11 @@ const MeetCEO = () => {
       {/* Profile Section */}
       <div
         style={{
-          maxWidth: "80%",
-          margin: "50px auto 0 auto",
+          maxWidth: "90%",
+          margin: "30px auto",
           background: "rgba(255,255,255,0.1)",
           backdropFilter: "blur(10px)",
-          padding: "40px",
+          padding: "25px",
           borderRadius: "20px",
           boxShadow: "0 0 30px rgba(0,0,0,0.5)",
           color: "#fff",
@@ -118,10 +118,10 @@ const MeetCEO = () => {
         {/* Professional Header */}
         <h3
           style={{
-            fontSize: "1.5rem",
+            fontSize: "1.3rem",
             fontWeight: "600",
             color: "#FFD700",
-            marginBottom: "10px",
+            marginBottom: "8px",
             letterSpacing: "1px",
           }}
         >
@@ -129,39 +129,81 @@ const MeetCEO = () => {
         </h3>
         <h2
           style={{
-            fontSize: "2.8rem",
+            fontSize: "2rem",
             fontWeight: "bold",
-            marginBottom: "20px",
+            marginBottom: "15px",
           }}
         >
           Entrepreneur | Politician | Pastor
         </h2>
 
-        <p style={{ fontSize: "1.3rem", lineHeight: "2rem" }}>
-          I am a young billionaire entrepreneur and politician, with diversified
+        <p style={{ fontSize: "1rem", lineHeight: "1.8rem" }}>
+          Hon. JohnPaul Iloduba is a young billionaire entrepreneur and politician, with diversified
           investments in real estate, oil and gas, finance, and general trading.
-          Born on 21st March, I entered politics in 2019 with the vision of
+          Born on 21st March, He entered politics in 2019 with the vision of
           representing the people of Awka North in the Anambra State House of
           Assembly.
         </p>
         <p
-          style={{ fontSize: "1.3rem", lineHeight: "2rem", marginTop: "15px" }}
+          style={{
+            fontSize: "1rem",
+            lineHeight: "1.8rem",
+            marginTop: "12px",
+          }}
         >
-          I am also a pastor and the founder of{" "}
+          He is also a pastor and the founder of{" "}
           <span style={{ fontWeight: "bold", color: "#FFD700" }}>
             Riches of Christ International Gospel Centre
           </span>
-          , where faith and purpose intersect. Through this platform, I
+          , where faith and purpose intersect. Through this platform, He
           established an NGO dedicated to helping the less privileged, providing
           support and opportunities to empower communities.
         </p>
         <p
-          style={{ fontSize: "1.3rem", lineHeight: "2rem", marginTop: "15px" }}
+          style={{
+            fontSize: "1rem",
+            lineHeight: "1.8rem",
+            marginTop: "12px",
+          }}
         >
-          Driven by faith, service, and impactful leadership, I strive to create
+          Driven by faith, service, and impactful leadership, He strives to create
           meaningful change in business, politics, and humanitarian efforts.
         </p>
       </div>
+
+      {/* ✅ Responsive adjustments */}
+      <style>
+        {`
+          @media (max-width: 768px) {
+            .meet-ceo div:nth-child(1) {
+              height: 50vh !important;
+              margin-bottom: 15px;
+            }
+            .meet-ceo h2 {
+              font-size: 1.5rem !important;
+            }
+            .meet-ceo p {
+              font-size: 0.95rem !important;
+              line-height: 1.6rem !important;
+            }
+          }
+          @media (max-width: 480px) {
+            .meet-ceo div:nth-child(1) {
+              height: 40vh !important;
+            }
+            .meet-ceo h3 {
+              font-size: 1rem !important;
+            }
+            .meet-ceo h2 {
+              font-size: 1.3rem !important;
+            }
+            .meet-ceo p {
+              font-size: 0.9rem !important;
+              line-height: 1.4rem !important;
+            }
+          }
+        `}
+      </style>
     </div>
   );
 };

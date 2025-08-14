@@ -206,8 +206,8 @@ function Navbar() {
                     ml: 1,
                     borderRadius: '50%',
                     color: '#fff',
-                    fontSize: '2.5rem', // ✅ Bigger icon
-                    padding: '4px',      // ✅ Slightly more padding
+                    fontSize: '2.5rem',
+                    padding: '4px',
                   }}
                 />
               )}
@@ -222,13 +222,17 @@ function Navbar() {
     <Box
       sx={{
         width: 300,
-        bgcolor: '#0a0a0a',
-        height: '100%',
+        bgcolor: '#003366', // ✅ Blue shade for sidebar background
+        height: '100vh', // ✅ Full height to remove bottom white space
         color: '#fff',
         py: 3,
+        display: 'flex',
+        flexDirection: 'column',
+        justifyContent: 'space-between', // Keeps content structured
       }}
       onClick={toggleDrawer}
     >
+      {/* Top section with logo */}
       <Box display="flex" flexDirection="column" alignItems="center" mb={2}>
         <Box
           component={RouterLink}
@@ -277,34 +281,30 @@ function Navbar() {
         </Typography>
       </Box>
 
-      <Divider sx={{ borderColor: '#222', mb: 2 }} />
+      <Divider sx={{ borderColor: '#004080', mb: 2 }} />
 
+      {/* Navigation items */}
       <List>
         {navItems.map((item) => (
           <Box key={item.label}>
             {item.submenu
               ? item.submenu.map((sub) =>
                   sub.href.startsWith('/') ? (
-                    <MenuItem key={sub.label} component={RouterLink} to={sub.href} sx={{ textDecoration: 'none' }}>
+                    <MenuItem key={sub.label} component={RouterLink} to={sub.href} sx={{ textDecoration: 'none', color: '#fff' }}>
                       {sub.label}
                     </MenuItem>
                   ) : (
-                    <MenuItem key={sub.label} onClick={() => handleScrollOrNavigate(sub.href)}>
+                    <MenuItem key={sub.label} onClick={() => handleScrollOrNavigate(sub.href)} sx={{ color: '#fff' }}>
                       {sub.label}
                     </MenuItem>
                   )
                 )
               : item.href.startsWith('/') ? (
-                  <MenuItem
-                    key={item.label}
-                    component={RouterLink}
-                    to={item.href}
-                    sx={{ textDecoration: 'none' }}
-                  >
+                  <MenuItem key={item.label} component={RouterLink} to={item.href} sx={{ textDecoration: 'none', color: '#fff' }}>
                     {item.label}
                   </MenuItem>
                 ) : (
-                  <MenuItem key={item.label} onClick={() => handleScrollOrNavigate(item.href)}>
+                  <MenuItem key={item.label} onClick={() => handleScrollOrNavigate(item.href)} sx={{ color: '#fff' }}>
                     {item.label}
                   </MenuItem>
                 )}

@@ -98,13 +98,14 @@ const Jobs = () => {
               <Card
                 sx={{
                   position: 'relative',
-                  width: 420,
-                  height: 360,
+                  width: '100%',
+                  maxWidth: { xs: 320, sm: 380, md: 420 },
+                  minHeight: { xs: 340, sm: 360 },
                   mt: 3,
                   background: '#ffffff',
                   borderRadius: 3,
                   overflow: 'visible',
-                  p: 3,
+                  p: { xs: 2, sm: 3 },
                   display: 'flex',
                   flexDirection: 'column',
                   alignItems: 'center',
@@ -124,18 +125,18 @@ const Jobs = () => {
                   },
                 }}
               >
-                {/* Pin/Clip with controllable color */}
+                {/* Pin */}
                 <Box
                   sx={{
                     position: 'absolute',
                     top: -20,
                     left: '50%',
                     transform: 'translateX(-50%)',
-                    backgroundColor: '#0044cc', // blue inside
+                    backgroundColor: '#0044cc',
                     width: 36,
                     height: 36,
                     borderRadius: '50%',
-                    border: '3px solid white', // white outer ring
+                    border: '3px solid white',
                     display: 'flex',
                     alignItems: 'center',
                     justifyContent: 'center',
@@ -150,30 +151,40 @@ const Jobs = () => {
                   src={testimonial.image}
                   alt={testimonial.name}
                   sx={{
-                    width: 80,
-                    height: 80,
+                    width: { xs: 70, sm: 80 },
+                    height: { xs: 70, sm: 80 },
                     mb: 2,
                     border: '3px solid gold',
                   }}
                 />
                 <Typography
                   variant="h6"
-                  sx={{ fontWeight: 'bold', mb: 0.5, color: '#0044cc' }}
+                  sx={{
+                    fontWeight: 'bold',
+                    mb: 0.5,
+                    color: '#0044cc',
+                    fontSize: { xs: '1rem', sm: '1.25rem' },
+                  }}
                 >
                   {testimonial.name}
                 </Typography>
                 <Typography
                   variant="subtitle2"
-                  sx={{ color: '#0066cc', mb: 2, fontWeight: 'bold' }}
+                  sx={{
+                    color: '#0066cc',
+                    mb: 2,
+                    fontWeight: 'bold',
+                    fontSize: { xs: '0.8rem', sm: '0.9rem' },
+                  }}
                 >
                   {testimonial.position}
                 </Typography>
-                <CardContent sx={{ p: 0, pt: 2 }}>
+                <CardContent sx={{ p: 0, pt: 2, width: '100%' }}>
                   <Box
                     sx={{
-                      border: '6px solid #0044cc', // thicker border
+                      border: '4px solid #0044cc',
                       borderRadius: 2,
-                      padding: 2,
+                      padding: { xs: 1.5, sm: 2 },
                       backgroundColor: '#f9fbff',
                     }}
                   >
@@ -183,6 +194,7 @@ const Jobs = () => {
                         color: '#0044cc',
                         fontWeight: 'bold',
                         lineHeight: 1.5,
+                        fontSize: { xs: '0.8rem', sm: '0.9rem' },
                       }}
                     >
                       "{testimonial.feedback}"

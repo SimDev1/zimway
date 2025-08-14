@@ -26,7 +26,7 @@ function App() {
     <Router>
       <Box
         sx={{
-          backgroundImage: `url('/3d-vertical-background-with-abstract-style.jpg')`,
+          backgroundImage: `url(${process.env.PUBLIC_URL}/3d-vertical-background-with-abstract-style.jpg)`,
           backgroundSize: "cover",
           backgroundAttachment: "fixed",
           backgroundPosition: "center",
